@@ -1,0 +1,30 @@
+2026-02-12 10:26:46 PHP mail() failed.
+2026-02-12 10:26:46 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:34:47 SMTP AUTH password failed: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d2e1a72fcca58-8249e3bc92dsm3790667b3a.19 - gsmtp
+2026-02-12 10:34:49 PHP mail() failed.
+2026-02-12 10:34:49 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:37:36 SMTP AUTH password failed: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials 98e67ed59e1d1-35662e6cc17sm7400698a91.5 - gsmtp
+2026-02-12 10:37:38 PHP mail() failed.
+2026-02-12 10:37:38 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:42:17 SMTP AUTH password failed: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials af79cd13be357-8cb2b1c883dsm249707085a.32 - gsmtp
+2026-02-12 10:42:19 PHP mail() failed.
+2026-02-12 10:42:19 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:46:33 SMTP AUTH password failed: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2ab29848585sm35594855ad.2 - gsmtp
+2026-02-12 10:46:35 PHP mail() failed.
+2026-02-12 10:46:35 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:46:42 SMTP AUTH password failed: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2ab29965093sm34154205ad.52 - gsmtp
+2026-02-12 10:46:44 PHP mail() failed.
+2026-02-12 10:46:44 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:50:38 SMTP AUTH password failed: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2ab298483f7sm33841515ad.16 - gsmtp
+2026-02-12 10:50:40 PHP mail() failed.
+2026-02-12 10:50:40 OTP send failed for jansteff2@gmail.com
+2026-02-12 10:50:40 OTP fallback used for jansteff2@gmail.com
+2026-02-14 14:32:32 SMTP EHLO after TLS failed.
+2026-02-14 14:32:34 PHP mail() failed.
+2026-02-14 14:32:34 Credentials email failed for jansteff2@gmail.com (ENR-1771050472868)

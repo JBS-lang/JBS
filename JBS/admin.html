@@ -1,0 +1,846 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIS • Admin Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mobile-fixes-20260226-v5" />
+</head>
+
+<body class="portal-body">
+  <div class="portal-layout" data-app="admin-portal">
+
+    <!-- Sidebar -->
+    <aside class="sidebar-pro" aria-label="Main navigation">
+      <div class="brand">
+        <img class="brand-logo-img" src="assets/img/school-logo.jpeg" alt="School logo" />
+        <div class="brand-text">
+          <div class="brand-title">Salay NHS</div>
+          <div class="brand-sub">Admin Portal</div>
+        </div>
+      </div>
+
+      <div class="sidebar-search-row">
+        <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
+          <i class="bx bx-menu"></i>
+        </button>
+        <div class="sidebar-search">
+          <i class="bx bx-search"></i>
+          <input type="search" placeholder="Search..." aria-label="Search" data-global-search />
+        </div>
+      </div>
+
+      <nav class="nav-pro" aria-label="Admin pages">
+        <button type="button" class="nav-pro-item is-active" data-target="a-enrollments-view">
+          <i class="bx bx-user-plus"></i><span>Enrollments</span>
+        </button>
+
+        <button type="button" class="nav-pro-item" data-target="a-students-view">
+          <i class="bx bx-book-reader"></i><span>Students</span>
+        </button>
+
+        <button type="button" class="nav-pro-item" data-target="a-sections-view">
+          <i class="bx bx-layer"></i><span>Sections</span>
+        </button>
+
+        <button type="button" class="nav-pro-item" data-target="a-assignments-view">
+          <i class="bx bx-book-open"></i><span>Classes</span>
+        </button>
+
+        <button type="button" class="nav-pro-item" data-target="a-accounts-view">
+          <i class="bx bx-user-check"></i><span>Accounts</span>
+        </button>
+
+        <button type="button" class="nav-pro-item" data-target="a-analytics-view">
+          <i class="bx bx-bar-chart-square"></i><span>Analytics</span>
+        </button>
+
+        <button type="button" class="nav-pro-item" data-target="a-profile-view">
+          <i class="bx bx-user-circle"></i><span>Profile</span>
+        </button>
+
+        <div class="nav-spacer"></div>
+
+        <button type="button" class="nav-pro-item danger" data-sign-out>
+          <i class="bx bx-log-out"></i><span>Sign out</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="portal-main">
+      <header class="topbar-pro">
+        <div>
+          <div class="topbar-school">Salay National High School</div>
+          <h1 class="topbar-title">Enrollments</h1>
+          <div class="topbar-sub">Admin: <span class="js-admin-name">Admin</span></div>
+        </div>
+
+        <div class="topbar-user">
+          <div class="topbar-user-meta">
+            <div class="topbar-user-name js-admin-name">Admin</div>
+            <div class="topbar-user-lrn">ID: <span class="js-admin-id">A-0001</span></div>
+          </div>
+          <div class="avatar"><span class="js-admin-initials">A</span></div>
+        </div>
+      </header>
+
+      <!-- ENROLLMENTS -->
+      <section id="a-enrollments-view" class="view is-visible admin-enrollments-view">
+        <section class="kpi-grid kpi-grid--4">
+          <div class="kpi kpi-admin-card kpi-admin-card--pending">
+            <div class="kpi-head">
+              <div class="kpi-label">Pending</div>
+              <div class="kpi-icon kpi-icon--amber"><i class="bx bx-time-five"></i></div>
+            </div>
+            <div class="kpi-value" id="a-kpi-pending">0</div>
+            <div class="kpi-sub">Needs review</div>
+          </div>
+          <div class="kpi kpi-admin-card kpi-admin-card--review">
+            <div class="kpi-head">
+              <div class="kpi-label">In Review</div>
+              <div class="kpi-icon kpi-icon--blue"><i class="bx bx-loader-circle"></i></div>
+            </div>
+            <div class="kpi-value" id="a-kpi-review">0</div>
+            <div class="kpi-sub">Being processed</div>
+          </div>
+          <div class="kpi kpi-admin-card kpi-admin-card--missing">
+            <div class="kpi-head">
+              <div class="kpi-label">Missing Docs</div>
+              <div class="kpi-icon kpi-icon--rose"><i class="bx bx-file"></i></div>
+            </div>
+            <div class="kpi-value" id="a-kpi-missing">0</div>
+            <div class="kpi-sub">Requested from student</div>
+          </div>
+
+          <div class="kpi kpi-admin-card kpi-admin-card--approved">
+            <div class="kpi-head">
+              <div class="kpi-label">Approved Today</div>
+              <div class="kpi-icon kpi-icon--emerald"><i class="bx bx-check-circle"></i></div>
+            </div>
+            <div class="kpi-value" id="a-kpi-approved-today">0</div>
+            <div class="kpi-sub">Approved on this device</div>
+          </div>
+        </section>
+
+        <section class="panel-pro enrollments-shell">
+          <div class="panel-pro-head enrollments-shell-head">
+            <div class="panel-head-copy">
+              <h2>Enrollment Submissions</h2>
+              <div class="panel-head-note">Review applications, verify documents, and manage decisions.</div>
+            </div>
+            <span class="chip" id="a-count-chip">0 total</span>
+          </div>
+
+          <div class="panel-pro-body form-row enrollments-toolbar">
+            <div class="form-pro">
+              <label>Status</label>
+              <select id="a-filter-status">
+                <option value="ALL" selected>All</option>
+                <option value="PENDING">Pending</option>
+                <option value="IN_REVIEW">In Review</option>
+                <option value="MISSING_DOCS">Missing Docs</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
+
+            <div class="form-pro">
+              <label>Grade</label>
+              <select id="a-filter-grade">
+                <option value="ALL" selected>All</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                <option value="11">11</option><option value="12">12</option>
+              </select>
+            </div>
+
+            <div class="form-pro">
+              <label>School year</label>
+              <select id="a-filter-year">
+                <option value="ALL" selected>All</option>
+              </select>
+            </div>
+
+            <div class="form-pro">
+              <label>Submitted</label>
+              <select id="a-filter-date">
+                <option value="ALL" selected>Any time</option>
+                <option value="TODAY">Today</option>
+                <option value="7D">Last 7 days</option>
+                <option value="30D">Last 30 days</option>
+              </select>
+            </div>
+
+            <div class="form-pro">
+              <label>Sort</label>
+              <select id="a-sort">
+                <option value="NEWEST" selected>Newest</option>
+                <option value="OLDEST">Oldest</option>
+                <option value="NAME_AZ">Name A–Z</option>
+                <option value="NAME_ZA">Name Z–A</option>
+              </select>
+            </div>
+
+            <div class="form-pro grow">
+              <label>Search</label>
+              <input id="a-search" placeholder="Search name / LRN / reference…" />
+            </div>
+
+              <div class="form-pro">
+                <label>Action</label>
+                <button class="btn btn-primary" type="button" id="a-refresh">
+                  <i class="bx bx-refresh"></i> Refresh
+                </button>
+              </div>
+            </div>
+
+          <div class="panel-pro-body table-wrap enrollments-table-wrap">
+            <table class="table-pro admin-enrollments-table" id="a-enrollments-table">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Name</th>
+                  <th>Grade</th>
+                  <th>Status</th>
+                  <th>Submitted</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" class="muted">No enrollments found.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-pro-body enrollments-activity-wrap">
+            <section class="panel-pro admin-activity-panel">
+              <div class="panel-pro-head">
+                <h2>Recent Admin Activity</h2>
+                <span class="chip" id="a-activity-chip">0 actions</span>
+              </div>
+              <div class="panel-pro-body" id="a-activity-log">
+                <div class="muted">No recent actions yet.</div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <!-- STUDENT RECORDS -->
+      <section id="a-students-view" class="view">
+        <section class="kpi-grid kpi-grid--4">
+          <div class="kpi">
+            <div class="kpi-label">Total Students</div>
+            <div class="kpi-value" id="a-students-total">0</div>
+            <div class="kpi-sub">All records</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Active</div>
+            <div class="kpi-value" id="a-students-active">0</div>
+            <div class="kpi-sub">Can sign in</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">On Hold</div>
+            <div class="kpi-value" id="a-students-hold">0</div>
+            <div class="kpi-sub">Needs review</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Graduating</div>
+            <div class="kpi-value" id="a-students-grad">0</div>
+            <div class="kpi-sub">Final year</div>
+          </div>
+        </section>
+
+        <section class="panel-pro">
+          <div class="panel-pro-head">
+            <h2>Student Records</h2>
+            <div class="panel-head-actions">
+              <button class="btn btn-ghost small" type="button" id="a-sync-students">
+                <i class="bx bx-refresh"></i> Sync Approved Enrollments
+              </button>
+              <button class="btn btn-primary small" type="button" id="a-add-student">
+                <i class="bx bx-user-plus"></i> Add Student
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-pro-body form-row">
+            <div class="form-pro">
+              <label>Grade</label>
+              <select id="a-student-filter-grade">
+                <option value="ALL" selected>All</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                <option value="11">11</option><option value="12">12</option>
+              </select>
+            </div>
+
+            <div class="form-pro">
+              <label>Status</label>
+              <select id="a-student-filter-status">
+                <option value="ALL" selected>All</option>
+                <option value="ACTIVE">Active</option>
+                <option value="HOLD">On Hold</option>
+                <option value="SUSPENDED">Suspended</option>
+              </select>
+            </div>
+
+            <div class="form-pro grow">
+              <label>Search</label>
+              <input id="a-student-search" placeholder="Search name / LRN / section..." />
+            </div>
+
+            <div class="form-pro">
+              <label>Action</label>
+              <button class="btn btn-primary" type="button" id="a-student-refresh">
+                <i class="bx bx-filter-alt"></i> Apply
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-pro-body table-wrap">
+            <table class="table-pro" id="a-students-table">
+              <thead>
+                <tr>
+                  <th>LRN</th>
+                  <th>Name</th>
+                  <th>Grade</th>
+                  <th>Section</th>
+                  <th>Adviser</th>
+                  <th>Status</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="muted">No student records yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- SECTION MANAGEMENT -->
+      <section id="a-sections-view" class="view">
+        <section class="panel-pro section-hero">
+          <div class="section-hero-main">
+            <div class="section-hero-kicker">Salay National High School</div>
+            <h2 class="section-hero-title">Section Manager</h2>
+            <div class="section-hero-sub">Distribute students to sections and set their strands.</div>
+            <div class="section-hero-meta">
+              <span class="chip">Admin: <span class="js-admin-name">Admin</span></span>
+              <span class="chip chip-soft">SHS</span>
+            </div>
+          </div>
+          <div class="section-hero-card">
+            <div class="section-hero-label">Total Sections</div>
+            <div class="section-hero-value" id="a-sections-count-hero">0</div>
+            <div class="section-hero-subtle">Active list</div>
+          </div>
+        </section>
+
+        <section class="panel-pro section-add-panel" style="margin-top:12px;">
+          <div class="panel-pro-head">
+            <h2>Add / Update Section</h2>
+          </div>
+          <div class="panel-pro-body form-row">
+            <div class="form-pro">
+              <label>Section name</label>
+              <input id="a-section-name" list="a-section-name-list" placeholder="11-HUMSS A" autocomplete="off" />
+            </div>
+            <div class="form-pro">
+              <label>Grade level</label>
+              <select id="a-section-grade">
+                <option value="" selected>Select grade</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+            <div class="form-pro">
+              <label>Strand</label>
+              <input id="a-section-strand" list="a-section-strand-list" placeholder="HUMSS" autocomplete="off" />
+            </div>
+            <div class="form-pro">
+              <label>Adviser</label>
+              <input id="a-section-adviser" list="a-section-adviser-list" placeholder="M. Cruz" autocomplete="off" />
+            </div>
+            <div class="form-pro">
+              <label>Action</label>
+              <div class="section-form-actions">
+                <button class="btn btn-primary" type="button" id="a-section-save">
+                  <i class="bx bx-plus"></i> Add Section
+                </button>
+                <button class="btn btn-ghost" type="button" id="a-section-clear">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-pro-body" style="padding-top:0;">
+            <datalist id="a-section-name-list"></datalist>
+            <datalist id="a-section-strand-list"></datalist>
+            <datalist id="a-section-adviser-list"></datalist>
+            <div class="muted">
+              Add a section so it appears in the list even before students are assigned.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-pro section-cards-panel" style="margin-top:12px;">
+          <div class="panel-pro-head">
+            <h2>Section Directory</h2>
+            <span class="chip" id="a-sections-count">0 sections</span>
+          </div>
+          <div class="panel-pro-body form-row gradebook-toolbar">
+            <div class="form-pro">
+              <label>Grade</label>
+              <select id="a-sections-filter-grade">
+                <option value="ALL" selected>All</option>
+                <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+                <option value="11">11</option><option value="12">12</option>
+              </select>
+            </div>
+            <div class="form-pro grow">
+              <label>Search</label>
+              <input id="a-sections-search" placeholder="Search section / adviser / strand..." />
+            </div>
+          </div>
+          <div class="panel-pro-body">
+            <div class="section-cards" id="a-sections-cards">
+              <div class="muted">No sections available.</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- CLASS ASSIGNMENTS -->
+      <section id="a-assignments-view" class="view">
+        <section class="panel-pro">
+          <div class="panel-pro-head">
+            <h2>Class Assignments</h2>
+            <span class="chip" id="a-assign-count">0 assignments</span>
+          </div>
+
+          <div class="panel-pro-body form-row">
+            <div class="form-pro">
+              <label>Teacher</label>
+              <select id="a-assign-teacher"></select>
+            </div>
+            <div class="form-pro">
+              <label>Section</label>
+              <select id="a-assign-section"></select>
+            </div>
+            <div class="form-pro">
+              <label>Subject</label>
+              <input id="a-assign-subject" placeholder="General Mathematics" />
+            </div>
+            <div class="form-pro">
+              <label>Days</label>
+              <input id="a-assign-days" placeholder="Mon & Wed" />
+            </div>
+            <div class="form-pro">
+              <label>Time</label>
+              <input id="a-assign-time" placeholder="08:00-09:30" />
+            </div>
+            <div class="form-pro">
+              <label>Room</label>
+              <input id="a-assign-room" placeholder="B-203" />
+            </div>
+            <div class="form-pro">
+              <label>Action</label>
+              <div class="section-form-actions">
+                <button class="btn btn-primary" type="button" id="a-assign-save">
+                  <i class="bx bx-plus"></i> Add Assignment
+                </button>
+                <button class="btn btn-ghost" type="button" id="a-assign-clear">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-pro-body table-wrap">
+            <table class="table-pro" id="a-assign-table">
+              <thead>
+                <tr>
+                  <th>Teacher</th>
+                  <th>Subject</th>
+                  <th>Section</th>
+                  <th>Schedule</th>
+                  <th>Room</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="6" class="muted">No class assignments yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ACCOUNT MANAGEMENT -->
+      <section id="a-accounts-view" class="view">
+        <section class="kpi-grid kpi-grid--4">
+          <div class="kpi">
+            <div class="kpi-label">Total Accounts</div>
+            <div class="kpi-value" id="a-accounts-total">0</div>
+            <div class="kpi-sub">Student + teacher</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Active</div>
+            <div class="kpi-value" id="a-accounts-active">0</div>
+            <div class="kpi-sub">Ready to sign in</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Suspended</div>
+            <div class="kpi-value" id="a-accounts-suspended">0</div>
+            <div class="kpi-sub">Access blocked</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Teachers</div>
+            <div class="kpi-value" id="a-accounts-teachers">0</div>
+            <div class="kpi-sub">Faculty accounts</div>
+          </div>
+        </section>
+
+        <section class="panel-pro">
+          <div class="panel-pro-head">
+            <h2>Account Management</h2>
+            <div class="panel-head-actions">
+              <button class="btn btn-ghost small" type="button" id="a-export-accounts">
+                <i class="bx bx-download"></i> Export
+              </button>
+              <button class="btn btn-primary small" type="button" id="a-add-account">
+                <i class="bx bx-user-plus"></i> Create Account
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-pro-body form-row">
+            <div class="form-pro">
+              <label>Role</label>
+              <select id="a-account-filter-role">
+                <option value="ALL" selected>All</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <div class="form-pro">
+              <label>Status</label>
+              <select id="a-account-filter-status">
+                <option value="ALL" selected>All</option>
+                <option value="ACTIVE">Active</option>
+                <option value="SUSPENDED">Suspended</option>
+                <option value="HOLD">On Hold</option>
+              </select>
+            </div>
+
+            <div class="form-pro grow">
+              <label>Search</label>
+              <input id="a-account-search" placeholder="Search name / username / ID..." />
+            </div>
+
+            <div class="form-pro">
+              <label>Action</label>
+              <button class="btn btn-primary" type="button" id="a-account-refresh">
+                <i class="bx bx-filter-alt"></i> Apply
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-pro-body table-wrap">
+            <table class="table-pro" id="a-accounts-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Last Login</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="muted">No accounts found.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section id="a-analytics-view" class="view">
+        <section class="panel-pro">
+          <div class="panel-pro-head"><h2>Analytics</h2></div>
+          <div class="panel-pro-body">
+            <p class="muted">Enrollment analytics summary.</p>
+
+            <div class="panel-pro-body form-row" style="padding:12px 0 0;">
+              <div class="form-pro">
+                <label>School year</label>
+                <select id="a-summary-year">
+                  <option value="ALL" selected>All</option>
+                </select>
+              </div>
+            </div>
+
+            <section class="panel-pro" style="margin-top:12px;">
+              <div class="panel-pro-head"><h2>Counts by Status</h2></div>
+              <div class="panel-pro-body table-wrap">
+                <table class="table-pro" id="a-status-summary">
+                  <thead><tr><th>Status</th><th>Count</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+
+            <button class="btn btn-ghost" type="button" id="a-print" style="margin-top:12px;">
+              <i class="bx bx-printer"></i> Print summary
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="a-profile-view" class="view">
+        <div class="grid-2 portal-profile-grid-top">
+          <section class="panel-pro portal-profile-hero-panel">
+            <div class="panel-pro-head">
+              <h2>My Profile</h2>
+              <span class="chip chip-soft">Administrator account</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="portal-profile-hero">
+                <div class="portal-profile-photo-stack">
+                  <div class="portal-profile-photo" id="a-profile-photo-preview" aria-label="Profile photo preview">
+                    <img id="a-profile-photo-img" alt="Admin profile photo" hidden />
+                    <span id="a-profile-photo-fallback" class="js-admin-initials">A</span>
+                  </div>
+                  <input type="file" id="a-profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden />
+                  <div class="portal-profile-photo-actions">
+                    <button class="btn btn-primary btn-sm" type="button" id="a-profile-photo-upload">
+                      <i class="bx bx-image-add"></i> Upload Photo
+                    </button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="a-profile-photo-remove">
+                      <i class="bx bx-trash"></i> Remove
+                    </button>
+                  </div>
+                  <div class="muted portal-profile-photo-note">JPG, PNG, or WEBP • up to 2MB</div>
+                </div>
+
+                <div class="portal-profile-hero-copy">
+                  <div class="portal-profile-kicker">Administrator Account</div>
+                  <h3 class="portal-profile-name js-admin-name">Admin</h3>
+                  <div class="portal-profile-meta">
+                    <span class="chip">ID: <span class="js-admin-id">A-0001</span></span>
+                    <span class="chip chip-soft"><span class="js-admin-department">Administration</span></span>
+                    <span class="chip">@<span class="js-admin-username">admin</span></span>
+                  </div>
+                  <p class="portal-profile-sub">
+                    Manage your admin account details, login credentials, and profile photo.
+                  </p>
+                  <div class="portal-profile-badges">
+                    <span class="portal-profile-mini">
+                      <span class="mini-label">Role</span>
+                      <span class="mini-value js-admin-role">Administrator</span>
+                    </span>
+                    <span class="portal-profile-mini">
+                      <span class="mini-label">Status</span>
+                      <span class="mini-value js-admin-status">Active</span>
+                    </span>
+                    <span class="portal-profile-mini">
+                      <span class="mini-label">School Year</span>
+                      <span class="mini-value js-admin-school-year">N/A</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro portal-profile-summary-panel">
+            <div class="panel-pro-head">
+              <h2>Account Details</h2>
+              <span class="chip">Read only</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="portal-profile-info-grid">
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Role</div>
+                  <div class="info-value js-admin-role">Administrator</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Status</div>
+                  <div class="info-value js-admin-status">Active</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Admin ID</div>
+                  <div class="info-value js-admin-id">A-0001</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Department</div>
+                  <div class="info-value js-admin-department">Administration</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">School Year</div>
+                  <div class="info-value js-admin-school-year">N/A</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Last Login</div>
+                  <div class="info-value js-admin-last-login">N/A</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel-pro portal-profile-form-panel" style="margin-top:12px;">
+          <div class="panel-pro-head">
+            <h2>Edit Account</h2>
+            <span class="chip chip-soft">Secure profile update</span>
+          </div>
+          <div class="panel-pro-body">
+            <div id="a-profile-feedback" hidden></div>
+            <form id="a-profile-form" novalidate>
+              <div class="form-grid portal-profile-form-grid">
+                <div class="form-pro">
+                  <label>Display name</label>
+                  <input id="a-profile-display-name" placeholder="Your full name" />
+                </div>
+                <div class="form-pro">
+                  <label>Username</label>
+                  <input id="a-profile-username" placeholder="Username" autocomplete="username" />
+                </div>
+                <div class="form-pro">
+                  <label>Email</label>
+                  <input id="a-profile-email" type="email" placeholder="you@gmail.com" autocomplete="email" />
+                </div>
+                <div class="form-pro">
+                  <label>Contact number</label>
+                  <input id="a-profile-contact" placeholder="09xxxxxxxxx" autocomplete="tel" />
+                </div>
+                <div class="form-pro span-2">
+                  <label>Address</label>
+                  <input id="a-profile-address" placeholder="Your address" autocomplete="street-address" />
+                </div>
+                <div class="form-pro">
+                  <label>Current password</label>
+                  <input id="a-profile-current-password" type="password" placeholder="Required to change password" autocomplete="current-password" />
+                </div>
+                <div class="form-pro">
+                  <label>New password</label>
+                  <input id="a-profile-new-password" type="password" placeholder="Leave blank to keep current password" autocomplete="new-password" />
+                </div>
+                <div class="form-pro">
+                  <label>Confirm new password</label>
+                  <input id="a-profile-confirm-password" type="password" placeholder="Re-enter new password" autocomplete="new-password" />
+                </div>
+                <div class="form-pro">
+                  <label>Password rules</label>
+                  <div class="portal-profile-security-note">
+                    Use at least 8 characters when changing your password.
+                  </div>
+                </div>
+              </div>
+
+              <div class="portal-profile-form-actions">
+                <button class="btn btn-ghost" type="button" id="a-profile-reset">
+                  <i class="bx bx-undo"></i> Reset Changes
+                </button>
+                <button class="btn btn-primary" type="submit" id="a-profile-save">
+                  <i class="bx bx-save"></i> Save Profile
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <div class="modal portal-photo-crop-modal" id="a-photo-crop-modal" hidden>
+        <div class="modal-backdrop" data-photo-crop-close></div>
+        <div class="modal-card portal-photo-crop-card" role="dialog" aria-modal="true" aria-labelledby="a-photo-crop-title">
+          <div class="modal-head">
+            <div>
+              <div class="small muted" style="padding:0;">Adjust Photo</div>
+              <strong id="a-photo-crop-title">Profile Picture</strong>
+            </div>
+            <button class="btn btn-ghost small" type="button" data-photo-crop-close>
+              <i class="bx bx-x"></i> Close
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="portal-photo-crop-layout">
+              <div class="portal-photo-crop-stage-wrap">
+                <div class="portal-photo-crop-stage" id="a-photo-crop-stage" aria-label="Photo crop area">
+                  <img id="a-photo-crop-image" alt="Adjust profile photo" draggable="false" hidden />
+                  <div class="portal-photo-crop-grid" aria-hidden="true"></div>
+                  <div class="portal-photo-crop-frame" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="portal-photo-crop-controls">
+                <div class="portal-photo-crop-help">Drag the image to choose what appears in your profile photo.</div>
+                <label for="a-photo-crop-zoom">Zoom</label>
+                <input id="a-photo-crop-zoom" type="range" min="100" max="300" step="1" value="100" />
+                <div class="portal-photo-crop-actions-inline">
+                  <button class="btn btn-ghost small" type="button" id="a-photo-crop-reset">
+                    <i class="bx bx-reset"></i> Reset Position
+                  </button>
+                </div>
+                <div class="muted portal-photo-crop-note">
+                  Preview is square. The same crop will be used in your profile and avatar.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" type="button" data-photo-crop-close">Cancel</button>
+            <button class="btn btn-primary" type="button" id="a-photo-crop-apply">
+              <i class="bx bx-check"></i> Use This Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Modal -->
+      <div class="modal" id="a-modal" hidden aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="a-modal-title">
+          <div class="modal-head">
+            <div>
+              <div class="muted" id="a-modal-kicker">Enrollment</div>
+              <h2 id="a-modal-title" style="margin:2px 0 0;">Details</h2>
+            </div>
+            <button class="btn btn-ghost" type="button" data-close-modal>
+              <i class="bx bx-x"></i> Close
+            </button>
+          </div>
+
+          <div class="modal-body" id="a-modal-body"></div>
+
+          <div class="modal-foot">
+            <button class="btn btn-ghost" type="button" id="a-modal-print">
+              <i class="bx bx-printer"></i> Print
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/app.js?v=mobile-sidebar-fix-20260226-v1" defer></script>
+</body>
+</html>

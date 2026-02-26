@@ -1,0 +1,181 @@
+﻿<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Salay NHS â€¢ Sign In</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <!-- âœ… FIX: correct stylesheet path -->
+  <link rel="stylesheet" href="assets/css/styles.css?v=mobile-fixes-20260226-v1" />
+</head>
+
+<body class="login-body">
+  <main class="login-page login-page--right">
+    <div class="login-bg"></div>
+    <div class="login-overlay"></div>
+
+    <!-- Mission / Vision rotator (left side) -->
+    <section class="login-side" aria-label="School Mission and Vision">
+      <div class="mv" id="mv-rotator">
+        <div class="mv-label" id="mv-label">Mission</div>
+        <div class="mv-text" id="mv-text">
+          To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education<br>
+          where:<br><br>
+          <strong>Students</strong> learn in a child-friendly, gender-sensitive, safe, and motivating environment.<br>
+          <strong>Teachers</strong> facilitate learning and continually nurture every learner.<br>
+          <strong>Administrators and staff</strong> ensure an enabling and supportive environment for effective learning.<br>
+          <strong>Family, community, and stakeholders</strong> actively share responsibility for developing lifelong learners.
+        </div>
+      </div>
+    </section>
+
+    <!-- Motto bottom-left -->
+    <div class="motto">
+      <div class="motto-title">Salay National High School</div>
+      <div class="motto-sub">
+        â€œExcellence â€¢ Integrity â€¢ Serviceâ€<br/>
+        Student Information System Portal
+      </div>
+    </div>
+
+    <section class="login-card login-card--right" aria-labelledby="login-title">
+      <div class="login-logo-wrapper">
+        <!-- keep your existing path if your logo is in assets/img -->
+        <img src="assets/img/school-logo.jpeg"
+             alt="Salay National High School logo"
+             class="login-logo" />
+      </div>
+
+      <header class="login-header">
+        <h1 id="login-title">Sign In</h1>
+        <p class="login-subtitle">Please sign in to continue</p>
+      </header>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-error" role="alert" aria-live="polite" hidden></div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon-left"><i class="bx bx-user"></i></span>
+            <input type="text" id="username" name="username"
+                   placeholder="Enter username" autocomplete="username" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon-left"><i class="bx bx-lock-alt"></i></span>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter password" autocomplete="current-password" required />
+            <button type="button" class="input-icon-right input-icon-button"
+                    data-toggle-password aria-label="Show password">
+              <i class="bx bx-show"></i>
+            </button>
+          </div>
+          <div class="hint" id="caps-hint" hidden>Caps Lock is ON</div>
+        </div>
+
+        <div class="login-row">
+          <label class="check">
+            <input type="checkbox" id="rememberMe" />
+            Remember me
+          </label>
+          <button type="button" class="link-button" id="forgotBtn">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-text">Sign In</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-full" id="notEnrolledBtn">
+          Not enrolled? Click here to enroll
+        </button> 
+
+        <p class="login-footer">
+          Â© <span id="year"></span> Salay NHS â€¢ SIS
+        </p>
+      </form>
+    </section>
+  </main>
+
+
+  <div class="modal" id="forgot-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-forgot-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+      <div class="modal-head">
+        <div>
+          <div class="muted">Account recovery</div>
+          <h2 id="forgot-title" style="margin:2px 0 0;">Reset password</h2>
+        </div>
+        <button class="btn btn-ghost" type="button" data-forgot-close>
+          <i class="bx bx-x"></i> Close
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-error" id="forgot-error" role="alert" aria-live="polite" hidden></div>
+        <div class="form-success" id="forgot-success" role="status" aria-live="polite" hidden></div>
+
+        <div class="forgot-step" data-forgot-step="email">
+          <p class="muted" style="margin-top:0;">Enter the email address you registered with.</p>
+          <div class="form-group">
+            <label for="forgot-identifier">Email address</label>
+            <div class="input-wrapper">
+              <span class="input-icon-left"><i class="bx bx-mail-send"></i></span>
+              <input type="email" id="forgot-identifier" placeholder="you@gmail.com" autocomplete="email" />
+            </div>
+          </div>
+        </div>
+
+        <div class="forgot-step" data-forgot-step="otp" hidden>
+          <p class="muted" style="margin-top:0;">We sent a 6-digit OTP to your email.</p>
+          <div class="form-group">
+            <label for="forgot-otp">OTP code</label>
+            <div class="input-wrapper">
+              <span class="input-icon-left"><i class="bx bx-shield"></i></span>
+              <input type="text" id="forgot-otp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit code" />
+            </div>
+          </div>
+          <button type="button" class="link-button" data-forgot-resend>Resend OTP</button>
+        </div>
+
+        <div class="forgot-step" data-forgot-step="reset" hidden>
+          <p class="muted" style="margin-top:0;">Set a new password (min 8 characters).</p>
+          <div class="form-group">
+            <label for="forgot-password">New password</label>
+            <div class="input-wrapper">
+              <span class="input-icon-left"><i class="bx bx-lock-alt"></i></span>
+              <input type="password" id="forgot-password" autocomplete="new-password" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="forgot-confirm">Confirm password</label>
+            <div class="input-wrapper">
+              <span class="input-icon-left"><i class="bx bx-lock-open-alt"></i></span>
+              <input type="password" id="forgot-confirm" autocomplete="new-password" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-forgot-back>Back</button>
+        <button class="btn btn-primary" type="button" data-forgot-next>Continue</button>
+      </div>
+    </div>
+  </div>
+  <!-- âœ… FIX: correct script path -->
+  <script src="assets/js/app.js?v=demo-accounts-20260226-v1" defer></script>
+</body>
+</html>
+

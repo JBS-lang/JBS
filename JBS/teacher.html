@@ -1,0 +1,796 @@
+<!-- teacher.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIS • Teacher Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mobile-fixes-20260226-v5" />
+</head>
+
+<body class="portal-body">
+  <div class="portal-layout" data-app="teacher-portal">
+
+    <!-- Sidebar -->
+    <aside class="sidebar-pro" aria-label="Main navigation">
+      <div class="brand">
+        <img class="brand-logo-img" src="assets/img/school-logo.jpeg" alt="School logo" />
+        <div class="brand-text">
+          <div class="brand-title">Salay NHS</div>
+          <div class="brand-sub">Teacher Portal</div>
+        </div>
+      </div>
+
+      <div class="sidebar-search-row">
+        <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
+          <i class="bx bx-menu"></i>
+        </button>
+        <div class="sidebar-search">
+          <i class="bx bx-search"></i>
+          <input type="search" placeholder="Search..." aria-label="Search" data-global-search />
+        </div>
+      </div>
+
+      <nav class="nav-pro" aria-label="Teacher pages">
+        <button type="button" class="nav-pro-item is-active" data-target="t-dashboard-view">
+          <i class="bx bx-grid-alt"></i><span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="t-classes-view">
+          <i class="bx bx-chalkboard"></i><span>My Classes</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="t-gradebook-view">
+          <i class="bx bx-spreadsheet"></i><span>Gradebook</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="t-attendance-view">
+          <i class="bx bx-calendar-check"></i><span>Attendance</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="t-advisory-view">
+          <i class="bx bx-user-check"></i><span>Advisory</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="t-profile-view">
+          <i class="bx bx-user-circle"></i><span>Profile</span>
+        </button>
+
+        <div class="nav-spacer"></div>
+
+        <button type="button" class="nav-pro-item danger" data-sign-out>
+          <i class="bx bx-log-out"></i><span>Sign out</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="portal-main">
+      <!-- Topbar -->
+      <header class="topbar-pro">
+        <div>
+          <div class="topbar-school">Salay National High School</div>
+          <h1 class="topbar-title">Dashboard</h1>
+          <div class="topbar-sub">
+            <span class="topbar-pill">Teacher: <span class="js-teacher-name">Teacher</span></span>
+            <span class="topbar-pill is-light"><span class="js-teacher-dept">SHS</span></span>
+          </div>
+        </div>
+
+        <div class="topbar-user">
+          <div class="topbar-user-meta">
+            <div class="topbar-user-name js-teacher-name">Teacher</div>
+            <div class="topbar-user-lrn">ID: <span class="js-teacher-id">T-0001</span></div>
+          </div>
+          <div class="avatar"><span class="js-teacher-initials">T</span></div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="t-dashboard-view" class="view is-visible">
+        <section class="kpi-grid kpi-grid--4">
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Classes</div>
+              <div class="kpi-icon kpi-icon--blue"><i class="bx bx-chalkboard"></i></div>
+            </div>
+            <div class="kpi-value">4</div>
+            <div class="kpi-sub">Assigned</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Students</div>
+              <div class="kpi-icon kpi-icon--emerald"><i class="bx bx-group"></i></div>
+            </div>
+            <div class="kpi-value">152</div>
+            <div class="kpi-sub">Across sections</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Attendance Pending</div>
+              <div class="kpi-icon kpi-icon--amber"><i class="bx bx-calendar"></i></div>
+            </div>
+            <div class="kpi-value">2</div>
+            <div class="kpi-sub">Today</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Assessments Due</div>
+              <div class="kpi-icon kpi-icon--rose"><i class="bx bx-edit"></i></div>
+            </div>
+            <div class="kpi-value">6</div>
+            <div class="kpi-sub">Next 7 days</div>
+          </div>
+        </section>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <section class="panel-pro teacher-day-panel">
+            <div class="panel-pro-head">
+              <h2>Today Schedule</h2>
+              <span class="chip" id="t-schedule-day">Monday</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="schedule-list" id="t-schedule-list">
+                <div class="muted">No class assignments yet.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro teacher-task-panel">
+            <div class="panel-pro-head">
+              <h2>Teaching Tasks</h2>
+              <button class="btn btn-ghost small" type="button">
+                <i class="bx bx-plus"></i> Add Task
+              </button>
+            </div>
+            <div class="panel-pro-body">
+              <div class="task-list">
+                <label class="task-item">
+                  <input type="checkbox" />
+                  <span class="task-text">Finalize Q2 grades - General Mathematics</span>
+                  <span class="task-meta">Due today</span>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox" />
+                  <span class="task-text">Prepare quiz - Oral Communication</span>
+                  <span class="task-meta">Due tomorrow</span>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox" />
+                  <span class="task-text">Update attendance for 11-HUMSS A</span>
+                  <span class="task-meta">Pending</span>
+                </label>
+                <label class="task-item">
+                  <input type="checkbox" />
+                  <span class="task-text">Send parent notice for missing work</span>
+                  <span class="task-meta">This week</span>
+                </label>
+              </div>
+              <div class="task-foot">
+                <button class="btn btn-ghost small" type="button">View all tasks</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <section class="panel-pro quick-actions-panel">
+            <div class="panel-pro-head"><h2>Quick Actions</h2></div>
+            <div class="panel-pro-body quick-actions">
+              <button class="btn btn-primary" type="button" data-go="t-gradebook-view">
+                <i class="bx bx-spreadsheet"></i> Open Gradebook
+              </button>
+              <button class="btn btn-ghost" type="button" data-go="t-attendance-view">
+                <i class="bx bx-calendar-check"></i> Take Attendance
+              </button>
+              <button class="btn btn-ghost" type="button" data-go="t-classes-view">
+                <i class="bx bx-chalkboard"></i> View Classes
+              </button>
+              <button class="btn btn-ghost" type="button">
+                <i class="bx bx-bell"></i> Create Announcement
+              </button>
+              <button class="btn btn-ghost" type="button">
+                <i class="bx bx-printer"></i> Print Class List
+              </button>
+            </div>
+          </section>
+
+          <section class="panel-pro announcements-panel">
+            <div class="panel-pro-head"><h2>Announcements</h2></div>
+            <div class="panel-pro-body">
+              <div class="announcement-list">
+                <div class="announcement-item">
+                  <div class="announcement-title">Department meeting</div>
+                  <div class="announcement-meta">Today, 3:30 PM - Conference room</div>
+                </div>
+                <div class="announcement-item">
+                  <div class="announcement-title">Quarter 2 grade submission</div>
+                  <div class="announcement-meta">Deadline: Friday, 5:00 PM</div>
+                </div>
+                <div class="announcement-item">
+                  <div class="announcement-title">Updated class list available</div>
+                  <div class="announcement-meta">Check My Classes for changes</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <section class="panel-pro teacher-insights-panel">
+            <div class="panel-pro-head">
+              <h2>Class Insights</h2>
+              <span class="chip chip-soft">This week</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="insight-list">
+                <div class="insight-item">
+                  <div class="insight-head">
+                    <div>
+                      <div class="insight-title">General Mathematics</div>
+                      <div class="insight-sub">11-HUMSS A</div>
+                    </div>
+                    <span class="badge ok">On Track</span>
+                  </div>
+                  <div class="insight-metrics">
+                    <div class="metric">
+                      <span>Avg grade</span>
+                      <strong>88</strong>
+                    </div>
+                    <div class="metric">
+                      <span>Attendance</span>
+                      <strong>96%</strong>
+                    </div>
+                    <div class="metric">
+                      <span>Grading</span>
+                      <strong>82%</strong>
+                    </div>
+                  </div>
+                  <div class="progress">
+                    <span style="width:82%"></span>
+                  </div>
+                </div>
+
+                <div class="insight-item">
+                  <div class="insight-head">
+                    <div>
+                      <div class="insight-title">Oral Communication</div>
+                      <div class="insight-sub">11-HUMSS A</div>
+                    </div>
+                    <span class="badge warn">Needs focus</span>
+                  </div>
+                  <div class="insight-metrics">
+                    <div class="metric">
+                      <span>Avg grade</span>
+                      <strong>81</strong>
+                    </div>
+                    <div class="metric">
+                      <span>Attendance</span>
+                      <strong>89%</strong>
+                    </div>
+                    <div class="metric">
+                      <span>Grading</span>
+                      <strong>64%</strong>
+                    </div>
+                  </div>
+                  <div class="progress">
+                    <span style="width:64%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro teacher-alerts-panel">
+            <div class="panel-pro-head">
+              <h2>Student Alerts</h2>
+              <span class="chip">3 alerts</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="alert-list">
+                <div class="alert-item">
+                  <div class="alert-main">
+                    <div class="alert-title">Maria Santos</div>
+                    <div class="alert-sub">Missing 2 assignments - Oral Communication</div>
+                  </div>
+                  <div class="alert-actions">
+                    <span class="badge warn">Missing work</span>
+                    <button class="btn btn-ghost small" type="button">Notify</button>
+                  </div>
+                </div>
+                <div class="alert-item">
+                  <div class="alert-main">
+                    <div class="alert-title">Jose Reyes</div>
+                    <div class="alert-sub">Low attendance this week - PE &amp; Health</div>
+                  </div>
+                  <div class="alert-actions">
+                    <span class="badge bad">At risk</span>
+                    <button class="btn btn-ghost small" type="button">Follow up</button>
+                  </div>
+                </div>
+                <div class="alert-item">
+                  <div class="alert-main">
+                    <div class="alert-title">Juan Dela Cruz</div>
+                    <div class="alert-sub">Gradebook not updated for Q2</div>
+                  </div>
+                  <div class="alert-actions">
+                    <span class="badge warn">Pending</span>
+                    <button class="btn btn-ghost small" type="button">Open</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- MY CLASSES -->
+      <section id="t-classes-view" class="view">
+        <section class="panel-pro classes-panel">
+          <div class="panel-pro-head classes-head">
+            <div>
+              <h2>My Classes</h2>
+              <div class="classes-sub" id="t-classes-sub">No classes assigned</div>
+            </div>
+            <span class="chip">G11-S2</span>
+          </div>
+          <div class="panel-pro-body">
+            <div class="class-cards" id="t-class-cards">
+              <div class="muted">No classes assigned yet.</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- GRADEBOOK -->
+      <section id="t-gradebook-view" class="view">
+        <section class="panel-pro gradebook-panel">
+          <div class="panel-pro-head gradebook-head">
+            <div>
+              <h2>Gradebook</h2>
+              <div class="gradebook-sub">Update scores and remarks for each student</div>
+            </div>
+            <div class="panel-head-actions">
+              <span class="chip" id="gradebook-chip">Select a class</span>
+              <button class="btn btn-ghost small" type="button" id="gradebook-export">
+                <i class="bx bx-download"></i> Export CSV
+              </button>
+              <label class="btn btn-primary small" for="gradebook-import">
+                <i class="bx bx-upload"></i> Import CSV
+              </label>
+              <input type="file" id="gradebook-import" accept=".csv" hidden />
+            </div>
+          </div>
+          <div class="panel-pro-body form-row gradebook-toolbar">
+            <div class="form-pro">
+              <label>Class</label>
+              <select id="gradebook-class">
+                <option value="" selected>Select a class</option>
+              </select>
+            </div>
+            <div class="form-pro">
+              <label>Quarter</label>
+              <select id="gradebook-quarter">
+                <option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel-pro-body">
+            <div class="muted">CSV columns required: lrn, cs, exam. Export to get a template.</div>
+          </div>
+
+          <div class="panel-pro-body table-wrap">
+            <table class="table-pro gradebook-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>LRN</th>
+                  <th>CS (75%)</th>
+                  <th>Exam (25%)</th>
+                  <th>Final</th>
+                  <th>Marks</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="muted">No gradebook entries yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-pro-body actions">
+            <button class="btn btn-primary" type="button" id="save-grades">
+              <i class="bx bx-save"></i> Save Grades
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="t-attendance-view" class="view">
+        <section class="panel-pro teacher-attendance-panel">
+          <div class="panel-pro-head teacher-attendance-head">
+            <div>
+              <h2>Attendance</h2>
+              <div class="teacher-attendance-sub">Select class and date, then mark each student</div>
+            </div>
+            <div class="teacher-attendance-chips">
+              <span class="chip">Section: 11-HUMSS A</span>
+              <span class="chip chip-soft">SHS</span>
+            </div>
+          </div>
+          <div class="panel-pro-body form-row teacher-attendance-toolbar">
+            <div class="form-pro">
+              <label>Class</label>
+              <select id="attendance-class">
+                <option value="" selected>Select a class</option>
+              </select>
+            </div>
+            <div class="form-pro">
+              <label>Date</label>
+              <input type="date" id="attendance-date" />
+            </div>
+          </div>
+
+          <div class="panel-pro-body table-wrap">
+              <table class="table-pro attendance-take-table">
+                <thead><tr><th>Student</th><th>LRN</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td colspan="3" class="muted">No students loaded yet.</td></tr>
+                </tbody>
+              </table>
+          </div>
+
+          <div class="panel-pro-body actions">
+            <button class="btn btn-primary" type="button" id="save-attendance">
+              <i class="bx bx-save"></i> Save Attendance
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ADVISORY -->
+      <section id="t-advisory-view" class="view">
+        <div class="grid-2">
+          <section class="panel-pro advisory-panel">
+            <div class="panel-pro-head advisory-head">
+              <div>
+                <h2>Advisory Students</h2>
+                <div class="advisory-sub">11-HUMSS A - 28 students</div>
+              </div>
+              <div class="panel-head-actions">
+                <button class="btn btn-ghost small" type="button">
+                  <i class="bx bx-envelope"></i> Send Notice
+                </button>
+                <button class="btn btn-primary small" type="button">
+                  <i class="bx bx-edit"></i> Add Note
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-pro-body form-row advisory-toolbar">
+              <div class="form-pro">
+                <label>Section</label>
+                <select>
+                  <option>11-HUMSS A</option>
+                  <option>11-STEM A</option>
+                </select>
+              </div>
+              <div class="form-pro">
+                <label>Status</label>
+                <select>
+                  <option>All</option>
+                  <option>On track</option>
+                  <option>At risk</option>
+                  <option>Needs follow up</option>
+                </select>
+              </div>
+              <div class="form-pro grow">
+                <label>Search</label>
+                <input placeholder="Search student / LRN / guardian..." />
+              </div>
+            </div>
+
+            <div class="panel-pro-body table-wrap">
+              <table class="table-pro advisory-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>LRN</th>
+                    <th>Status</th>
+                    <th>Guardian</th>
+                    <th>Last Note</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Juan Dela Cruz</td>
+                    <td>123456789012</td>
+                    <td><span class="badge ok">On track</span></td>
+                    <td>Maria Dela Cruz</td>
+                    <td>02/12 - Good progress</td>
+                    <td style="text-align:right;">
+                      <div class="table-actions">
+                        <button class="btn btn-ghost small" type="button">View</button>
+                        <button class="btn btn-ghost small" type="button">Message</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Maria Santos</td>
+                    <td>123456789013</td>
+                    <td><span class="badge warn">Needs follow up</span></td>
+                    <td>Jose Santos</td>
+                    <td>02/10 - Missing tasks</td>
+                    <td style="text-align:right;">
+                      <div class="table-actions">
+                        <button class="btn btn-ghost small" type="button">View</button>
+                        <button class="btn btn-ghost small" type="button">Message</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Jose Reyes</td>
+                    <td>123456789014</td>
+                    <td><span class="badge bad">At risk</span></td>
+                    <td>Reyes Family</td>
+                    <td>02/08 - Low attendance</td>
+                    <td style="text-align:right;">
+                      <div class="table-actions">
+                        <button class="btn btn-ghost small" type="button">View</button>
+                        <button class="btn btn-ghost small" type="button">Message</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel-pro advisory-notes-panel">
+            <div class="panel-pro-head">
+              <h2>Support Notes</h2>
+              <span class="chip chip-soft">Recent</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="note-list">
+                <div class="note-item">
+                  <div class="note-title">Parent call - Maria Santos</div>
+                  <div class="note-sub">Discussed missing tasks and agreed on plan.</div>
+                  <div class="note-meta">02/12 - 10:45 AM</div>
+                </div>
+                <div class="note-item">
+                  <div class="note-title">Attendance warning - Jose Reyes</div>
+                  <div class="note-sub">Sent reminder to guardian about absences.</div>
+                  <div class="note-meta">02/10 - 3:20 PM</div>
+                </div>
+                <div class="note-item">
+                  <div class="note-title">Progress update - Juan Dela Cruz</div>
+                  <div class="note-sub">Performance improved after tutoring.</div>
+                  <div class="note-meta">02/08 - 9:00 AM</div>
+                </div>
+              </div>
+
+              <div class="note-compose">
+                <label class="muted">Quick note</label>
+                <textarea rows="3" placeholder="Write a short advisory note..."></textarea>
+                <div class="actions">
+                  <button class="btn btn-primary btn-sm" type="button">Save Note</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="t-profile-view" class="view">
+        <div class="grid-2 portal-profile-grid-top">
+          <section class="panel-pro portal-profile-hero-panel">
+            <div class="panel-pro-head">
+              <h2>My Profile</h2>
+              <span class="chip chip-soft">Teacher account</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="portal-profile-hero">
+                <div class="portal-profile-photo-stack">
+                  <div class="portal-profile-photo" id="t-profile-photo-preview" aria-label="Profile photo preview">
+                    <img id="t-profile-photo-img" alt="Teacher profile photo" hidden />
+                    <span id="t-profile-photo-fallback" class="js-teacher-initials">T</span>
+                  </div>
+                  <input type="file" id="t-profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden />
+                  <div class="portal-profile-photo-actions">
+                    <button class="btn btn-primary btn-sm" type="button" id="t-profile-photo-upload">
+                      <i class="bx bx-image-add"></i> Upload Photo
+                    </button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="t-profile-photo-remove">
+                      <i class="bx bx-trash"></i> Remove
+                    </button>
+                  </div>
+                  <div class="muted portal-profile-photo-note">JPG, PNG, or WEBP • up to 2MB</div>
+                </div>
+
+                <div class="portal-profile-hero-copy">
+                  <div class="portal-profile-kicker">Faculty Account</div>
+                  <h3 class="portal-profile-name js-teacher-name">Teacher</h3>
+                  <div class="portal-profile-meta">
+                    <span class="chip">ID: <span class="js-teacher-id">T-0001</span></span>
+                    <span class="chip chip-soft">Dept: <span class="js-teacher-dept">SHS</span></span>
+                    <span class="chip">@<span class="js-teacher-username">teacher</span></span>
+                  </div>
+                  <p class="portal-profile-sub">
+                    Update your teacher account information, login credentials, and profile photo.
+                  </p>
+                  <div class="portal-profile-badges">
+                    <span class="portal-profile-mini">
+                      <span class="mini-label">Advisory</span>
+                      <span class="mini-value js-teacher-advisory">N/A</span>
+                    </span>
+                    <span class="portal-profile-mini">
+                      <span class="mini-label">Semester</span>
+                      <span class="mini-value js-teacher-semester">N/A</span>
+                    </span>
+                    <span class="portal-profile-mini">
+                      <span class="mini-label">School Year</span>
+                      <span class="mini-value js-teacher-school-year">N/A</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro portal-profile-summary-panel">
+            <div class="panel-pro-head">
+              <h2>Account Details</h2>
+              <span class="chip">Read only</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="portal-profile-info-grid">
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Role</div>
+                  <div class="info-value js-teacher-role">Teacher</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Status</div>
+                  <div class="info-value js-teacher-status">Active</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Teacher ID</div>
+                  <div class="info-value js-teacher-id">T-0001</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Department</div>
+                  <div class="info-value js-teacher-dept">SHS</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">School Year</div>
+                  <div class="info-value js-teacher-school-year">N/A</div>
+                </div>
+                <div class="portal-profile-info-card">
+                  <div class="info-label">Last Login</div>
+                  <div class="info-value js-teacher-last-login">N/A</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel-pro portal-profile-form-panel" style="margin-top:12px;">
+          <div class="panel-pro-head">
+            <h2>Edit Account</h2>
+            <span class="chip chip-soft">Secure profile update</span>
+          </div>
+          <div class="panel-pro-body">
+            <div id="t-profile-feedback" hidden></div>
+            <form id="t-profile-form" novalidate>
+              <div class="form-grid portal-profile-form-grid">
+                <div class="form-pro">
+                  <label>Display name</label>
+                  <input id="t-profile-display-name" placeholder="Your full name" />
+                </div>
+                <div class="form-pro">
+                  <label>Username</label>
+                  <input id="t-profile-username" placeholder="Username" autocomplete="username" />
+                </div>
+                <div class="form-pro">
+                  <label>Email</label>
+                  <input id="t-profile-email" type="email" placeholder="you@gmail.com" autocomplete="email" />
+                </div>
+                <div class="form-pro">
+                  <label>Contact number</label>
+                  <input id="t-profile-contact" placeholder="09xxxxxxxxx" autocomplete="tel" />
+                </div>
+                <div class="form-pro span-2">
+                  <label>Address</label>
+                  <input id="t-profile-address" placeholder="Your address" autocomplete="street-address" />
+                </div>
+                <div class="form-pro">
+                  <label>Current password</label>
+                  <input id="t-profile-current-password" type="password" placeholder="Required to change password" autocomplete="current-password" />
+                </div>
+                <div class="form-pro">
+                  <label>New password</label>
+                  <input id="t-profile-new-password" type="password" placeholder="Leave blank to keep current password" autocomplete="new-password" />
+                </div>
+                <div class="form-pro">
+                  <label>Confirm new password</label>
+                  <input id="t-profile-confirm-password" type="password" placeholder="Re-enter new password" autocomplete="new-password" />
+                </div>
+                <div class="form-pro">
+                  <label>Password rules</label>
+                  <div class="portal-profile-security-note">
+                    Use at least 8 characters when changing your password.
+                  </div>
+                </div>
+              </div>
+
+              <div class="portal-profile-form-actions">
+                <button class="btn btn-ghost" type="button" id="t-profile-reset">
+                  <i class="bx bx-undo"></i> Reset Changes
+                </button>
+                <button class="btn btn-primary" type="submit" id="t-profile-save">
+                  <i class="bx bx-save"></i> Save Profile
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <div class="modal portal-photo-crop-modal" id="t-photo-crop-modal" hidden>
+        <div class="modal-backdrop" data-photo-crop-close></div>
+        <div class="modal-card portal-photo-crop-card" role="dialog" aria-modal="true" aria-labelledby="t-photo-crop-title">
+          <div class="modal-head">
+            <div>
+              <div class="small muted" style="padding:0;">Adjust Photo</div>
+              <strong id="t-photo-crop-title">Profile Picture</strong>
+            </div>
+            <button class="btn btn-ghost small" type="button" data-photo-crop-close>
+              <i class="bx bx-x"></i> Close
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="portal-photo-crop-layout">
+              <div class="portal-photo-crop-stage-wrap">
+                <div class="portal-photo-crop-stage" id="t-photo-crop-stage" aria-label="Photo crop area">
+                  <img id="t-photo-crop-image" alt="Adjust profile photo" draggable="false" hidden />
+                  <div class="portal-photo-crop-grid" aria-hidden="true"></div>
+                  <div class="portal-photo-crop-frame" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="portal-photo-crop-controls">
+                <div class="portal-photo-crop-help">Drag the image to choose what appears in your profile photo.</div>
+                <label for="t-photo-crop-zoom">Zoom</label>
+                <input id="t-photo-crop-zoom" type="range" min="100" max="300" step="1" value="100" />
+                <div class="portal-photo-crop-actions-inline">
+                  <button class="btn btn-ghost small" type="button" id="t-photo-crop-reset">
+                    <i class="bx bx-reset"></i> Reset Position
+                  </button>
+                </div>
+                <div class="muted portal-photo-crop-note">
+                  Preview is square. The same crop will be used in your profile and avatar.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" type="button" data-photo-crop-close>Cancel</button>
+            <button class="btn btn-primary" type="button" id="t-photo-crop-apply">
+              <i class="bx bx-check"></i> Use This Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/app.js?v=mobile-sidebar-fix-20260226-v1" defer></script>
+</body>
+</html>
+
+

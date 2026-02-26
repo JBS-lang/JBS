@@ -1,0 +1,825 @@
+﻿<!-- student.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SIS â€¢ Student Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mobile-fixes-20260226-v5" />
+</head>
+
+<body class="portal-body">
+  <div class="portal-layout" data-app="student-portal">
+
+    <!-- Sidebar -->
+    <aside class="sidebar-pro" aria-label="Main navigation">
+      <div class="brand">
+        <img class="brand-logo-img" src="assets/img/school-logo.jpeg" alt="School logo" />
+        <div class="brand-text">
+          <div class="brand-title">Salay NHS</div>
+          <div class="brand-sub">Student Portal</div>
+        </div>
+      </div>
+
+      <div class="sidebar-search-row">
+        <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
+          <i class="bx bx-menu"></i>
+        </button>
+        <div class="sidebar-search">
+          <i class="bx bx-search"></i>
+          <input type="search" placeholder="Search..." aria-label="Search" data-global-search />
+        </div>
+      </div>
+
+      <nav class="nav-pro" aria-label="Student pages">
+        <button type="button" class="nav-pro-item is-active" data-target="dashboard-view">
+          <i class="bx bx-grid-alt"></i><span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="grades-view">
+          <i class="bx bx-bar-chart-alt-2"></i><span>Grades</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="attendance-view">
+          <i class="bx bx-calendar-check"></i><span>Attendance</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="schedule-view">
+          <i class="bx bx-time-five"></i><span>Schedule</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="enrollment-view">
+          <i class="bx bx-edit"></i><span>Enrollment</span>
+        </button>
+        <button type="button" class="nav-pro-item" data-target="profile-view">
+          <i class="bx bx-user-circle"></i><span>Profile</span>
+        </button>
+        <div class="nav-spacer"></div>
+
+        <button type="button" class="nav-pro-item danger" data-sign-out>
+          <i class="bx bx-log-out"></i><span>Sign out</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="portal-main">
+      <!-- Topbar -->
+      <header class="topbar-pro">
+        <div>
+          <div class="topbar-school">Salay National High School</div>
+          <h1 class="topbar-title">Dashboard</h1>
+          <div class="topbar-sub">
+            <span class="topbar-pill">S.Y. <span class="js-school-year">N/A</span></span>
+            <span class="topbar-pill is-light"><span class="js-semester-label">N/A</span></span>
+          </div>
+        </div>
+
+        <div class="topbar-user">
+          <div class="topbar-user-meta">
+            <div class="topbar-user-name js-student-name">N/A</div>
+            <div class="topbar-user-lrn">LRN: <span class="js-student-lrn">N/A</span></div>
+          </div>
+          <div class="avatar"><span class="js-student-initials">SN</span></div>
+        </div>
+      </header>
+
+      <!-- Summary cards -->
+      <section class="summary-grid">
+        <article class="summary-card">
+          <div class="summary-head">
+            <div class="summary-title">Student</div>
+            <div class="summary-icon"><i class="bx bx-user-circle"></i></div>
+          </div>
+          <div class="summary-line"><span class="muted">Name:</span> <span class="js-student-name">N/A</span></div>
+          <div class="summary-line"><span class="muted">LRN:</span> <span class="js-student-lrn">N/A</span></div>
+          <div class="summary-line"><span class="muted">Adviser:</span> <span class="js-student-adviser">N/A</span></div>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-head">
+            <div class="summary-title">Program</div>
+            <div class="summary-icon summary-icon--alt"><i class="bx bx-book-open"></i></div>
+          </div>
+          <div class="summary-line"><span class="muted">Strand:</span> <span class="js-student-strand">N/A</span></div>
+          <div class="summary-line"><span class="muted">Curriculum:</span> <span class="js-student-curriculum">N/A</span></div>
+          <div class="summary-line"><span class="muted">Semester:</span> <span class="js-semester-label">N/A</span></div>
+        </article>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard-view" class="view is-visible">
+        <section class="kpi-grid kpi-grid--4">
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Attendance</div>
+              <div class="kpi-icon kpi-icon--emerald"><i class="bx bx-check-circle"></i></div>
+            </div>
+            <div class="kpi-value js-attendance-value">0%</div>
+            <div class="kpi-sub">This semester</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Units</div>
+              <div class="kpi-icon kpi-icon--blue"><i class="bx bx-book"></i></div>
+            </div>
+            <div class="kpi-value js-units-value">0</div>
+            <div class="kpi-sub">Currently enrolled</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Next Class</div>
+              <div class="kpi-icon kpi-icon--amber"><i class="bx bx-time-five"></i></div>
+            </div>
+            <div class="kpi-value js-next-class-value">N/A</div>
+            <div class="kpi-sub js-next-class-sub">No class</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-head">
+              <div class="kpi-label">Unread Notices</div>
+              <div class="kpi-icon kpi-icon--rose"><i class="bx bx-bell"></i></div>
+            </div>
+            <div class="kpi-value">0</div>
+            <div class="kpi-sub">No updates</div>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <section class="panel-pro">
+            <div class="panel-pro-head"><h2>Student Info</h2></div>
+            <div class="panel-pro-body">
+              <div class="info-row"><span class="muted">LRN</span><span class="js-student-lrn">N/A</span></div>
+              <div class="info-row"><span class="muted">Grade/Strand</span><span class="js-student-strand">N/A</span></div>
+              <div class="info-row"><span class="muted">Adviser</span><span class="js-student-adviser">N/A</span></div>
+              <div class="info-row"><span class="muted">Semester</span><span class="js-semester-label">N/A</span></div>
+            </div>
+          </section>
+
+          <section class="panel-pro student-nav-panel">
+            <div class="panel-pro-head">
+              <h2>Quick Navigation</h2>
+              <span class="chip chip-soft">Shortcuts</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="nav-grid">
+                <button class="nav-card" type="button" data-go="grades-view">
+                  <span class="nav-icon"><i class="bx bx-bar-chart-alt-2"></i></span>
+                  <span>
+                    <span class="nav-title">Grades</span>
+                    <span class="nav-sub">View posted grades</span>
+                  </span>
+                </button>
+                <button class="nav-card" type="button" data-go="attendance-view">
+                  <span class="nav-icon"><i class="bx bx-calendar-check"></i></span>
+                  <span>
+                    <span class="nav-title">Attendance</span>
+                    <span class="nav-sub">Check daily records</span>
+                  </span>
+                </button>
+                <button class="nav-card" type="button" data-go="schedule-view">
+                  <span class="nav-icon"><i class="bx bx-time-five"></i></span>
+                  <span>
+                    <span class="nav-title">Schedule</span>
+                    <span class="nav-sub">Weekly timetable</span>
+                  </span>
+                </button>
+                <button class="nav-card" type="button" data-go="enrollment-view">
+                  <span class="nav-icon"><i class="bx bx-edit"></i></span>
+                  <span>
+                    <span class="nav-title">Enrollment</span>
+                    <span class="nav-sub">Track submissions</span>
+                  </span>
+                </button>
+                <button class="nav-card" type="button" data-go="profile-view">
+                  <span class="nav-icon"><i class="bx bx-user-circle"></i></span>
+                  <span>
+                    <span class="nav-title">Profile</span>
+                    <span class="nav-sub">Manage account settings</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro span-2">
+  <div class="panel-pro-head"><h2>Upcoming Schedule</h2></div>
+  <div class="panel-pro-body table-wrap">
+    <table class="table-pro" id="s-upcoming-table">
+      <thead>
+        <tr><th>Date</th><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr>
+      </thead>
+      <tbody id="s-upcoming-body">
+        <tr><td colspan="5" class="muted">No schedule available yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <section class="panel-pro student-notice-panel">
+            <div class="panel-pro-head">
+              <h2>Notices</h2>
+              <span class="chip">Updates</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="notice-list">
+                <div class="muted">No updates yet.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro student-help-panel">
+            <div class="panel-pro-head">
+              <h2>Help Center</h2>
+              <span class="chip chip-soft">Need help?</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="help-list">
+                <div class="help-item">
+                  <div>
+                    <div class="help-title">Adviser</div>
+                    <div class="help-sub">Message your adviser for academic concerns.</div>
+                  </div>
+                  <div class="help-actions">
+                    <button class="btn btn-ghost small" type="button">Contact</button>
+                  </div>
+                </div>
+                <div class="help-item">
+                  <div>
+                    <div class="help-title">Guidance Office</div>
+                    <div class="help-sub">Counseling and student support services.</div>
+                  </div>
+                  <div class="help-actions">
+                    <button class="btn btn-ghost small" type="button">Schedule</button>
+                  </div>
+                </div>
+                <div class="help-item">
+                  <div>
+                    <div class="help-title">IT Help Desk</div>
+                    <div class="help-sub">Report issues with your portal access.</div>
+                  </div>
+                  <div class="help-actions">
+                    <button class="btn btn-ghost small" type="button">Report</button>
+                  </div>
+                </div>
+              </div>
+              <div class="help-footer">
+                <button class="btn btn-primary btn-sm" type="button">
+                  <i class="bx bx-support"></i> Open Support Ticket
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- GRADES -->
+      <section id="grades-view" class="view">
+        <section class="panel-pro">
+          <div class="panel-pro-head">
+            <h2>Grades</h2>
+            <div class="grades-meta">
+              <span class="chip">View only</span>
+              <span class="chip chip-soft">G11-S2</span>
+            </div>
+          </div>
+          <div class="panel-pro-body form-row">
+            <div class="form-pro">
+              <label>Grade level</label>
+              <select><option>11</option><option>12</option></select>
+            </div>
+            <div class="form-pro">
+              <label>Semester</label>
+              <select><option>1</option><option selected>2</option></select>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-pro grades-panel">
+          <div class="panel-pro-head">
+            <div>
+              <h2>Quarterly Grades</h2>
+              <div class="grades-legend">
+                <span class="legend-item"><span class="dot dot-pass"></span>Passing</span>
+                <span class="legend-item"><span class="dot dot-warn"></span>At risk</span>
+                <span class="legend-item"><span class="dot dot-info"></span>CS 75% / Exam 25%</span>
+              </div>
+            </div>
+            <span class="chip" id="posted-grades-count">0 posted</span>
+          </div>
+          <div class="panel-pro-body grades-ledger-wrap">
+            <div class="grades-ledger" id="grades-ledger" role="table" aria-label="Quarterly grades">
+              <div class="grades-ledger-head" role="row">
+                <div class="col-toggle" role="columnheader">Action</div>
+                <div class="col-term" role="columnheader">Quarter</div>
+                <div class="col-code" role="columnheader">Code</div>
+                <div class="col-subject" role="columnheader">Subject</div>
+                <div class="col-type" role="columnheader">Status</div>
+                <div class="col-units" role="columnheader">Units</div>
+                <div class="col-grade" role="columnheader">Quarter Grade</div>
+                <div class="col-remark" role="columnheader">Remarks</div>
+              </div>
+              <div class="grade-row" role="row">
+                <div class="muted" style="grid-column:1/-1;">No grades available yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section id="attendance-view" class="view">
+        <section class="panel-pro records-panel">
+          <div class="panel-pro-head records-head">
+            <div>
+              <h2>Attendance</h2>
+              <div class="records-sub">Latest attendance logs. Press + to view dates.</div>
+            </div>
+            <div class="records-icon"><i class="bx bx-check-shield"></i></div>
+          </div>
+          <div class="panel-pro-body form-row">
+            <div class="form-pro">
+              <label>Subject</label>
+              <select id="s-attendance-subject">
+                <option value="" selected>All subjects</option>
+              </select>
+            </div>
+            <div class="form-pro">
+              <label>Date</label>
+              <input type="date" id="s-attendance-date" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-pro records-panel">
+          <div class="panel-pro-head records-head">
+            <h2>Records</h2>
+            <span class="chip">This month</span>
+          </div>
+          <div class="panel-pro-body">
+            <div class="attendance-ledger" role="table" aria-label="Attendance records">
+              <div class="attendance-ledger-head" role="row">
+                <div class="col-toggle" role="columnheader">Action</div>
+                <div class="col-subject" role="columnheader">Subject</div>
+                <div class="col-attendance" role="columnheader">Attendance</div>
+                <div class="col-remarks" role="columnheader">Remarks</div>
+              </div>
+              <div class="attendance-row" role="row">
+                <div class="muted" style="grid-column:1/-1;">No attendance records yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section id="schedule-view" class="view">
+        <section class="panel-pro schedule-panel">
+          <div class="panel-pro-head schedule-head">
+            <div>
+              <h2>Schedule</h2>
+              <div class="schedule-sub" id="s-schedule-sub">Weekly class timetable</div>
+            </div>
+            <div class="schedule-icon"><i class="bx bx-calendar-week"></i></div>
+          </div>
+          <div class="panel-pro-body schedule-toolbar">
+            <div class="form-pro grow">
+              <label>Session name</label>
+              <input type="text" id="s-schedule-session" value="" />
+            </div>
+            <div class="form-pro">
+              <label>Date</label>
+              <input type="date" id="s-schedule-date" />
+            </div>
+          </div>
+          <div class="panel-pro-body table-wrap">
+            <table class="table-pro schedule-table" id="s-schedule-table">
+  <thead>
+    <tr>
+      <th>Subject</th>
+      <th>Teacher</th>
+      <th>Days</th>
+      <th>Time</th>
+      <th>Room</th>
+    </tr>
+  </thead>
+  <tbody id="s-schedule-body">
+    <tr><td colspan="5" class="muted">No schedule available yet.</td></tr>
+  </tbody>
+</table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ENROLLMENT -->
+      <section id="enrollment-view" class="view">
+        <section class="panel-pro">
+          <div class="panel-pro-head">
+            <h2>Enrollment</h2>
+            <span class="chip">Draft</span>
+          </div>
+
+          <div class="panel-pro-body">
+            <div class="stepper">
+              <div class="step is-on" data-step-chip="1"><span>1</span> Student</div>
+              <div class="step" data-step-chip="2"><span>2</span> Guardian</div>
+              <div class="step" data-step-chip="3"><span>3</span> Academic</div>
+            </div>
+          </div>
+
+          <!-- NEW: Status / Timeline -->
+          <div class="panel-pro-body" style="padding-top:0;">
+            <section class="panel-pro" style="margin-top:12px;">
+              <div class="panel-pro-head">
+                <h2>Enrollment Status</h2>
+                <span class="chip" id="s-enroll-status-chip">No submission</span>
+              </div>
+              <div class="panel-pro-body">
+                <div id="s-enroll-missing" class="notice" hidden>
+                  <i class="bx bx-error-circle"></i>
+                  <span id="s-enroll-missing-text">Missing documents requested.</span>
+                </div>
+
+                <div class="timeline" id="s-enroll-timeline"></div>
+
+                <!-- NEW: When admin requests missing docs, show checklist + upload controls -->
+                <div style="margin-top:12px;" id="s-enroll-docs-actions"></div>
+              </div>
+            </section>
+          </div>
+
+          <form id="student-enroll-form" novalidate>
+            <!-- STEP 1 -->
+            <div class="wizard-step is-visible" data-step="1">
+              <div class="panel-pro-body">
+                <h3 class="section-title">Student Information</h3>
+                <div class="form-grid">
+                  <div class="form-pro">
+                    <label>First name *</label>
+                    <input name="firstName" required />
+                  </div>
+                  <div class="form-pro">
+                    <label>Last name *</label>
+                    <input name="lastName" required />
+                  </div>
+                  <div class="form-pro">
+                    <label>LRN *</label>
+                    <input name="lrn" required />
+                  </div>
+                  <div class="form-pro">
+                    <label>Birthdate *</label>
+                    <input type="date" name="birthdate" required />
+                  </div>
+                  <div class="form-pro">
+                    <label>Gender *</label>
+                    <select name="gender" required>
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Prefer not to say</option>
+                    </select>
+                  </div>
+                  <div class="form-pro">
+                    <label>Contact *</label>
+                    <input name="contact" required />
+                  </div>
+                  <div class="form-pro span-2">
+                    <label>Address *</label>
+                    <input name="address" required />
+                  </div>
+                  <div class="form-pro span-2">
+                    <label>Gmail *</label>
+                    <input type="email" name="email" required />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="wizard-step" data-step="2">
+              <div class="panel-pro-body">
+                <h3 class="section-title">Parent/Guardian Information</h3>
+                <div class="form-grid">
+                  <div class="form-pro">
+                    <label>Guardian name *</label>
+                    <input name="guardianName" required />
+                  </div>
+                  <div class="form-pro">
+                    <label>Relationship *</label>
+                    <select name="relationship" required>
+                      <option>Mother</option>
+                      <option>Father</option>
+                      <option>Guardian</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-pro">
+                    <label>Guardian contact *</label>
+                    <input name="guardianContact" required />
+                  </div>
+                  <div class="form-pro">
+                    <label>Guardian email</label>
+                    <input type="email" name="guardianEmail" />
+                  </div>
+                  <div class="form-pro span-2">
+                    <label>Guardian address *</label>
+                    <input name="guardianAddress" required />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="wizard-step" data-step="3">
+              <div class="panel-pro-body">
+                <h3 class="section-title">Academic Details</h3>
+                <div class="form-grid">
+                  <div class="form-pro">
+                    <label>Grade level *</label>
+                    <select name="gradeLevel" required>
+                      <option>11</option>
+                      <option>12</option>
+                    </select>
+                  </div>
+                  <div class="form-pro">
+                    <label>Strand</label>
+                    <select name="strand">
+                      <option>STEM</option>
+                      <option selected>HUMSS</option>
+                      <option>ABM</option>
+                      <option>TVL</option>
+                    </select>
+                  </div>
+                  <div class="form-pro">
+                    <label>Semester *</label>
+                    <select name="semester" required>
+                      <option>1st Semester</option>
+                      <option selected>2nd Semester</option>
+                    </select>
+                  </div>
+                  <div class="form-pro">
+                    <label>School year *</label>
+                    <input name="schoolYear" required />
+                  </div>
+                  <div class="form-pro span-2">
+                    <label>Remarks / Notes</label>
+                    <textarea name="remarks" rows="3"></textarea>
+                  </div>
+                </div>
+
+                <!-- NEW: Documents Upload -->
+                <h3 class="section-title" style="margin-top:14px;">Required Documents</h3>
+                <div class="muted" style="margin:-6px 0 10px;">
+                  Upload clear scans/photos (PDF/JPG/PNG). Missing required documents will be flagged for review.
+                </div>
+                <div class="docs-list" data-docs-root data-owner-scope="student"></div>
+
+                <div class="actions">
+                  <button class="btn btn-ghost" type="button" data-wizard-save>Save Draft</button>
+                  <button class="btn btn-primary" type="submit" data-wizard-submit>Submit Enrollment</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wizard nav -->
+            <div class="panel-pro-body wizard-actions">
+              <button type="button" class="btn btn-ghost" data-wizard-back>Back</button>
+              <div class="wizard-actions-right">
+                <button type="button" class="btn btn-primary" data-wizard-next>Next</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profile-view" class="view">
+        <div class="grid-2 student-profile-grid-top">
+          <section class="panel-pro student-profile-hero-panel">
+            <div class="panel-pro-head">
+              <h2>My Profile</h2>
+              <span class="chip chip-soft">Account settings</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="student-profile-hero">
+                <div class="student-profile-photo-stack">
+                  <div class="student-profile-photo" id="s-profile-photo-preview" aria-label="Profile photo preview">
+                    <img id="s-profile-photo-img" alt="Student profile photo" hidden />
+                    <span id="s-profile-photo-fallback" class="js-student-initials">SN</span>
+                  </div>
+                  <input type="file" id="s-profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden />
+                  <div class="student-profile-photo-actions">
+                    <button class="btn btn-primary btn-sm" type="button" id="s-profile-photo-upload">
+                      <i class="bx bx-image-add"></i> Upload Photo
+                    </button>
+                    <button class="btn btn-ghost btn-sm" type="button" id="s-profile-photo-remove">
+                      <i class="bx bx-trash"></i> Remove
+                    </button>
+                  </div>
+                  <div class="muted student-profile-photo-note">JPG, PNG, or WEBP • up to 2MB</div>
+                </div>
+
+                <div class="student-profile-hero-copy">
+                  <div class="student-profile-kicker">Student Account</div>
+                  <h3 class="student-profile-name js-student-name">N/A</h3>
+                  <div class="student-profile-meta">
+                    <span class="chip">LRN: <span class="js-student-lrn">N/A</span></span>
+                    <span class="chip chip-soft">Grade <span class="js-student-grade-level">N/A</span></span>
+                    <span class="chip" id="s-profile-username-chip">@<span class="js-student-username">N/A</span></span>
+                  </div>
+                  <p class="student-profile-sub">
+                    Review your school information and update your account credentials in one place.
+                  </p>
+                  <div class="student-profile-badges">
+                    <span class="student-profile-mini">
+                      <span class="mini-label">Section</span>
+                      <span class="mini-value js-student-section">N/A</span>
+                    </span>
+                    <span class="student-profile-mini">
+                      <span class="mini-label">Strand</span>
+                      <span class="mini-value js-student-strand">N/A</span>
+                    </span>
+                    <span class="student-profile-mini">
+                      <span class="mini-label">Adviser</span>
+                      <span class="mini-value js-student-adviser">N/A</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-pro student-profile-summary-panel">
+            <div class="panel-pro-head">
+              <h2>School Details</h2>
+              <span class="chip">Read only</span>
+            </div>
+            <div class="panel-pro-body">
+              <div class="student-profile-info-grid">
+                <div class="student-profile-info-card">
+                  <div class="info-label">LRN</div>
+                  <div class="info-value js-student-lrn">N/A</div>
+                </div>
+                <div class="student-profile-info-card">
+                  <div class="info-label">Grade Level</div>
+                  <div class="info-value js-student-grade-level">N/A</div>
+                </div>
+                <div class="student-profile-info-card">
+                  <div class="info-label">Section</div>
+                  <div class="info-value js-student-section">N/A</div>
+                </div>
+                <div class="student-profile-info-card">
+                  <div class="info-label">Strand</div>
+                  <div class="info-value js-student-strand">N/A</div>
+                </div>
+                <div class="student-profile-info-card">
+                  <div class="info-label">Adviser</div>
+                  <div class="info-value js-student-adviser">N/A</div>
+                </div>
+                <div class="student-profile-info-card">
+                  <div class="info-label">School Year</div>
+                  <div class="info-value js-school-year">N/A</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel-pro student-profile-form-panel" style="margin-top:12px;">
+          <div class="panel-pro-head">
+            <h2>Edit Account</h2>
+            <span class="chip chip-soft">Secure profile update</span>
+          </div>
+          <div class="panel-pro-body">
+            <div id="s-profile-feedback" hidden></div>
+            <form id="s-profile-form" novalidate>
+              <div class="form-grid student-profile-form-grid">
+                <div class="form-pro">
+                  <label>Display name</label>
+                  <input id="s-profile-display-name" placeholder="Your full name" />
+                </div>
+                <div class="form-pro">
+                  <label>Username</label>
+                  <input id="s-profile-username" placeholder="Username" autocomplete="username" />
+                </div>
+                <div class="form-pro">
+                  <label>Email</label>
+                  <input id="s-profile-email" type="email" placeholder="you@gmail.com" autocomplete="email" />
+                </div>
+                <div class="form-pro">
+                  <label>Contact number</label>
+                  <input id="s-profile-contact" placeholder="09xxxxxxxxx" autocomplete="tel" />
+                </div>
+                <div class="form-pro span-2">
+                  <label>Address</label>
+                  <input id="s-profile-address" placeholder="Your address" autocomplete="street-address" />
+                </div>
+                <div class="form-pro">
+                  <label>Current password</label>
+                  <input id="s-profile-current-password" type="password" placeholder="Required to change password" autocomplete="current-password" />
+                </div>
+                <div class="form-pro">
+                  <label>New password</label>
+                  <input id="s-profile-new-password" type="password" placeholder="Leave blank to keep current password" autocomplete="new-password" />
+                </div>
+                <div class="form-pro">
+                  <label>Confirm new password</label>
+                  <input id="s-profile-confirm-password" type="password" placeholder="Re-enter new password" autocomplete="new-password" />
+                </div>
+                <div class="form-pro">
+                  <label>Password rules</label>
+                  <div class="student-profile-security-note">
+                    Use at least 8 characters when changing your password.
+                  </div>
+                </div>
+              </div>
+
+              <div class="student-profile-form-actions">
+                <button class="btn btn-ghost" type="button" id="s-profile-reset">
+                  <i class="bx bx-undo"></i> Reset Changes
+                </button>
+                <button class="btn btn-primary" type="submit" id="s-profile-save">
+                  <i class="bx bx-save"></i> Save Profile
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+
+      <div class="modal student-photo-crop-modal" id="s-photo-crop-modal" hidden>
+        <div class="modal-backdrop" data-photo-crop-close></div>
+        <div
+          class="modal-card student-photo-crop-card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="s-photo-crop-title"
+        >
+          <div class="modal-head">
+            <div>
+              <div class="small muted" style="padding:0;">Adjust Photo</div>
+              <strong id="s-photo-crop-title">Profile Picture</strong>
+            </div>
+            <button class="btn btn-ghost small" type="button" data-photo-crop-close>
+              <i class="bx bx-x"></i> Close
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="student-photo-crop-layout">
+              <div class="student-photo-crop-stage-wrap">
+                <div
+                  class="student-photo-crop-stage"
+                  id="s-photo-crop-stage"
+                  aria-label="Photo crop area"
+                >
+                  <img id="s-photo-crop-image" alt="Adjust profile photo" draggable="false" hidden />
+                  <div class="student-photo-crop-grid" aria-hidden="true"></div>
+                  <div class="student-photo-crop-frame" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="student-photo-crop-controls">
+                <div class="student-photo-crop-help">
+                  Drag the image to choose what appears in your profile photo.
+                </div>
+                <label for="s-photo-crop-zoom">Zoom</label>
+                <input
+                  id="s-photo-crop-zoom"
+                  type="range"
+                  min="100"
+                  max="300"
+                  step="1"
+                  value="100"
+                />
+                <div class="student-photo-crop-actions-inline">
+                  <button class="btn btn-ghost small" type="button" id="s-photo-crop-reset">
+                    <i class="bx bx-reset"></i> Reset Position
+                  </button>
+                </div>
+                <div class="muted student-photo-crop-note">
+                  Preview is square. The same crop will be used in your profile and avatar.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" type="button" data-photo-crop-close>
+              Cancel
+            </button>
+            <button class="btn btn-primary" type="button" id="s-photo-crop-apply">
+              <i class="bx bx-check"></i> Use This Photo
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/js/app.js?v=grade-periods-enroll-terms-20260226-v4" defer></script>
+</body>
+</html>
+
+
+
